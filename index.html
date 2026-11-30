@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosmer Seed Library</title>
+<meta name="description" content="How to take, grow, save and share seeds at the Hosmer Seed Library in South Minneapolis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sage:#eef2ea;--paper:#f8faf5;--ink:#1f2a22;--forest:#23412c;--plum:#7b3f61;--line:#b9c8b8;--soft:#4a5a4e;--mist:#d7e4d4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--sage);color:var(--ink);font:18px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0 0 .4em;color:var(--forest)}
+h1{font-size:clamp(40px,6vw,66px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--plum);text-underline-offset:3px}a:hover{color:#5a2c46}
+a:focus-visible,button:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}.in{max-width:1160px;margin:0 auto}
+.lead{font-size:20px;color:var(--soft)}
+.kicker{font-family:"Fraunces",serif;font-style:italic;font-size:20px;color:var(--plum);margin-bottom:12px;display:block}
+.forest{background:var(--forest);color:var(--sage)}.forest h2,.forest h3{color:var(--sage)}.forest .lead,.forest p{color:var(--mist)}.forest a{color:#f1d3e4}
+.plate{background:var(--paper)}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--sage);border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:4px 26px;align-items:baseline;max-width:1160px;margin:0 auto;padding:14px max(5vw,16px);flex-wrap:wrap}
+.brand{font:700 22px "Fraunces",serif;color:var(--forest);text-decoration:none;margin-right:auto}
+.nav a:not(.brand){text-decoration:none;color:var(--ink);font-size:16px;padding:8px 0}
+.nav a:not(.brand):hover{color:var(--plum);text-decoration:underline}
+@media(max-width:900px){header{position:static}.brand{width:100%}}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--forest);color:var(--sage)}
+.btn:hover{background:#18301f;color:var(--sage)}
+.btn.alt{background:none;padding:0;min-height:44px;color:var(--forest);text-decoration:underline}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.plateart{background:var(--paper);border:1px solid var(--line);padding:24px;max-width:420px;margin:0 auto;width:100%}
+.plateart svg{width:100%;height:auto;display:block}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:14px;color:var(--soft)}
+.cap i{font-family:"Fraunces",serif;font-size:17px;color:var(--ink)}
+.guide{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;color:var(--soft);max-width:540px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.plateart{animation:rise 1s ease-out both}
+/* seasons */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+@media(max-width:860px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.four{grid-template-columns:1fr}}
+.four>div{border-top:1px solid #8fae93;padding-top:14px}
+.four i{font-family:"Fraunces",serif;font-size:16px;color:#c9dcc6}
+.four b{display:block;font:500 28px "Fraunces",serif;margin:4px 0 6px;color:var(--sage)}.four span{font-size:16px;color:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+/* figures */
+.box{background:var(--paper);border:1px solid var(--line);padding:28px}
+.big{font:500 clamp(52px,7vw,76px)/1 "Fraunces",serif;color:var(--plum);display:block;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+@media(max-width:860px){.facts{grid-template-columns:1fr}}
+.facts p{font-size:17px;margin:0}
+.src{font-size:14px!important;margin-top:12px!important;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--sage);border-top:2px solid var(--forest);padding:24px 4px 8px}
+.plate .card{background:none}
+.tag{display:block;font-family:"Fraunces",serif;font-style:italic;font-size:17px;color:var(--plum);margin-bottom:4px}
+.card ul{padding-left:20px;margin:0}.card li{margin-bottom:8px;font-size:17px}
+.addr{font:500 22px/1.3 "Fraunces",serif;color:var(--forest)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
+.num{font:500 44px/1 "Fraunces",serif;color:var(--plum)}
+.steps h3{margin-bottom:4px}.steps p{margin:0;font-size:17px}
+/* grow */
+.basics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:12px 0}
+@media(max-width:860px){.basics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.basics{grid-template-columns:1fr}}
+.basics div{padding:14px 0;border-top:1px solid #8fae93}
+.basics b{display:block;font:500 21px "Fraunces",serif;color:var(--sage)}.basics span{font-size:16px;color:var(--mist)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.tools button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #8fae93;background:transparent;color:var(--sage);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--sage);color:var(--forest);border-color:var(--sage)}
+.packets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}
+.pk{background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.pk .top{padding:18px 20px 14px;border-bottom:1px solid var(--line);border-top:6px solid}
+.pk h3{margin:0;font-size:28px;color:var(--forest)!important}.pk .kind{font-family:"Fraunces",serif;font-style:italic;font-size:16px;color:var(--soft)!important}
+.season{float:right;font-size:13px;font-weight:600;color:var(--plum);margin-top:8px}
+.pk dl{margin:0;padding:16px 20px 6px;display:grid;gap:4px;font-size:16px}
+.pk dt{font-weight:700;font-size:14px;color:var(--plum)}.pk dd{margin:0 0 8px;color:var(--ink)}
+.pk .save{margin:auto 20px 20px;padding:14px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink)!important}
+.pk .save b{color:var(--forest)}
+/* stories */
+blockquote{margin:0 0 22px;font:italic 500 clamp(24px,2.8vw,32px)/1.35 "Fraunces",serif;color:var(--forest);max-width:30ch}
+blockquote footer{font:600 17px "Source Sans 3",sans-serif;font-style:normal;margin-top:14px;color:var(--ink)}
+.story h3{margin-top:24px;font-size:22px}
+.note{border-top:1px solid var(--line);padding-top:18px;font-size:16px;color:var(--soft);margin-top:36px;font-style:italic}
+.srcs{padding-left:20px}.srcs li{margin-bottom:10px;overflow-wrap:anywhere}
+.foot{font-size:15px}
+</style>
+</head>
+<body>
+
+<header><nav class="nav" aria-label="Sections">
+  <a class="brand" href="#top">The Hosmer Seed Library</a>
+  <a href="#what">What it is</a><a href="#why">Why it matters</a><a href="#hosmer">Visit</a><a href="#grow">Growing guide</a><a href="#stories">Stories</a><a href="#resources">Resources</a><a href="#sources">Sources</a>
+</nav></header>
+
+<section class="band" id="top">
+  <div class="in hero">
+    <div>
+      <span class="kicker">A community seed library in South Minneapolis</span>
+      <h1>Every seed carries a season, a place, and a person.</h1>
+      <p class="lead">Seed saving means collecting seeds from what you grow, so the plants that thrive here can be grown again next year, by you or by a neighbor. At Hosmer Library, anyone can take seeds, grow them and share some back.</p>
+      <div class="btns"><a class="btn" href="#hosmer">Get seeds</a><a class="btn alt" href="#grow">Read the growing guide</a></div>
+      <p class="guide">New here? Start with <a href="#what">what seed saving is</a>. Ready to visit? See <a href="#hosmer">how to use the library</a>. Already have seeds? Go to the <a href="#grow">growing guide</a>.</p>
+    </div>
+    <figure class="plateart" style="margin:0" role="img" aria-label="Botanical line drawing of a basil stem going to seed">
+      <svg viewBox="0 0 320 340" aria-hidden="true">
+        <g fill="none" stroke="#23412c" stroke-width="1.6" stroke-linecap="round">
+          <path d="M160 330C158 260 162 190 160 40"/>
+          <path d="M160 270c-30-6-62-28-70-58 30 0 60 24 70 58zM160 270c30-6 62-28 70-58-30 0-60 24-70 58z"/>
+          <path d="M160 200c-24-6-50-24-56-48 24 0 48 20 56 48zM160 200c24-6 50-24 56-48-24 0-48 20-56 48z"/>
+          <path d="M125 245l35 25M195 245l-35 25M130 176l30 24M190 176l-30 24"/>
+        </g>
+        <g fill="#7b3f61" opacity=".85"><ellipse cx="160" cy="44" rx="6" ry="9"/><ellipse cx="150" cy="66" rx="5" ry="8" transform="rotate(-30 150 66)"/><ellipse cx="170" cy="66" rx="5" ry="8" transform="rotate(30 170 66)"/><ellipse cx="148" cy="92" rx="5" ry="8" transform="rotate(-30 148 92)"/><ellipse cx="172" cy="92" rx="5" ry="8" transform="rotate(30 172 92)"/><ellipse cx="148" cy="118" rx="5" ry="8" transform="rotate(-30 148 118)"/><ellipse cx="172" cy="118" rx="5" ry="8" transform="rotate(30 172 118)"/></g>
+        <g fill="#23412c"><circle cx="248" cy="300" r="2.4"/><circle cx="258" cy="306" r="2.4"/><circle cx="252" cy="314" r="2.4"/><circle cx="264" cy="296" r="2.4"/></g>
+        <path d="M236 290h40" stroke="#23412c" stroke-width="1"/>
+      </svg>
+      <figcaption class="cap"><i>Ocimum basilicum</i><span>Plate 7 · Basil, gone to seed</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band forest" id="what">
+  <div class="in">
+    <div class="two" style="margin-bottom:48px">
+      <div><h2>What is seed saving?</h2></div>
+      <div>
+        <p class="lead">Seed saving is exactly what it sounds like: collecting seeds from plants you grow today so you can plant, share and grow them again tomorrow.</p>
+        <p>It's a simple and affordable way to connect with nature, protect our planet and take part in where our food comes from. You don't need a large garden, special tools or a green thumb. Together we can grow more than plants: stronger communities, a healthier planet and a more sustainable future.</p>
+      </div>
+    </div>
+    <div class="four">
+      <div><i>Spring</i><b>Take</b><span>Choose packets from the drawers at Hosmer.</span></div>
+      <div><i>Summer</i><b>Grow</b><span>Plant them wherever you have sun and soil.</span></div>
+      <div><i>Fall</i><b>Save</b><span>Let a few plants go to seed, then collect and dry them.</span></div>
+      <div><i>Winter</i><b>Share</b><span>Return labeled seeds for next year's growers.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="in">
+    <span class="kicker">The bigger picture</span><h2>Why it matters</h2>
+    <p class="lead">Most of all, seed saving protects the future of our food. When we rely on only a few plant varieties, hundreds of seeds and varieties can disappear and our food supply becomes fragile. Saving seeds protects biodiversity, keeps food accessible and helps future generations grow their own food.</p>
+    <div class="facts">
+      <div class="box"><span class="big">90%</span><p>of potatoes grown in Ireland in 1846 were a single variety. When blight struck, there was nothing to fall back on.</p><p class="src">Source: UC Marin Master Gardeners</p></div>
+      <div class="box"><span class="big">1924</span><p>For about a hundred years the U.S. government gave seeds away for free. The program ended in 1924 under pressure from the newly formed American Seed Trade Association.</p><p class="src">Source: UC Marin Master Gardeners</p></div>
+      <div class="box"><span class="big">Local</span><p>Seeds saved here are used to Minnesota summers, and they keep older varieties alive that stores no longer sell. Diverse plants handle pests, disease and climate change better.</p><p class="src">Source: UC Marin Master Gardeners</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band plate" id="hosmer">
+  <div class="in">
+    <h2>How to seed save at Hosmer</h2>
+    <p class="lead">Hosmer Library runs its Community Seed Library with Plant-Grow-Share, a food justice program of the Central Area Neighborhood Development Organization (CANDO).</p>
+  </div>
+  <div class="in cards">
+    <div class="card">
+      <span class="tag">Where</span><h3>Find the seed library</h3>
+      <p class="addr">Hosmer Library<br>347 E. 36th St.<br>Minneapolis, MN 55408</p>
+      <p style="font-size:16px">At 36th Street East and 4th Avenue South, across from the front desk.</p>
+      <p style="font-size:16px;margin:0">Check hours before you go at <a href="https://www.hclib.org/about/locations/seed-libraries">hclib.org</a>.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Take</span><h3>Get seeds to keep</h3>
+      <ul>
+        <li>Browse food, flower and herb seeds in the drawers.</li>
+        <li>Take only what you need, so there's enough for neighbors.</li>
+        <li>Grab a growing zine from the seed library, then see our <a href="#grow">growing guide</a>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Give back</span><h3>Donate seeds</h3>
+      <ul>
+        <li>Unopened store-bought packets and seeds you saved are both welcome.</li>
+        <li>Seeds should come from plants grown without chemical pesticides, to protect pollinators.</li>
+        <li>Donating is optional, but it keeps the library growing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="donate">
+  <div class="in two">
+    <div>
+      <h2 id="donate">Donating saved seeds, step by step</h2>
+      <p>Questions? Email the library at SeedLibraries@hclib.org or Plant-Grow-Share at growfood@thecentralneighborhood.com.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="num">1</span><div><h3>Harvest and dry</h3><p>Collect seeds from fully ripe fruit or dry seed heads. Clean off pulp and chaff, then spread them on a paper plate to dry for a week or two.</p></div></li>
+      <li><span class="num">2</span><div><h3>Fill out a donation form</h3><p>Write down the variety, the year and place you harvested it, and any growing notes. Ask at the seed library for a form, or see <a href="https://www.hclib.org/about/locations/seed-libraries">hclib.org</a>.</p></div></li>
+      <li><span class="num">3</span><div><h3>Drop them off</h3><p>Put the seeds in an envelope, attach the form and place it in the donation box at Hosmer.</p></div></li>
+      <li><span class="num">4</span><div><h3>Help sort (optional)</h3><p>Volunteers sort and label donated seeds at seed sorting events. <a href="https://hclib.bibliocommons.com/v2/events?q=seed%20sorting">Find an upcoming event</a>.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band forest" id="grow">
+  <div class="in">
+    <h2>How to grow seeds found here</h2>
+    <p class="lead">Minneapolis has a short growing season. Frost usually ends around mid-May, so heat-loving plants go outside after that, and cool-weather crops can go in earlier.</p>
+    <div class="basics">
+      <div><b>Sun</b><span>Most vegetables need 6 to 8 hours of direct sun a day.</span></div>
+      <div><b>Water</b><span>Keep seeds moist until they sprout, then water deeply once or twice a week.</span></div>
+      <div><b>Soil</b><span>Loose soil with compost mixed in. Pots work for herbs, peppers and greens.</span></div>
+      <div><b>Weather</b><span>Watch the forecast and cover tender plants if a late frost is coming.</span></div>
+    </div>
+    <div class="tools" role="group" aria-label="Filter plants">
+      <button type="button" data-f="all" aria-pressed="true">All seeds</button>
+      <button type="button" data-f="cool">Cool season</button>
+      <button type="button" data-f="warm">Warm season</button>
+      <button type="button" data-f="easy">Easy to save seed</button>
+    </div>
+    <div class="packets" id="packets"></div>
+    <p style="margin-top:26px;font-size:15px">Want more detail? The seed library has free growing zines next to the drawers.</p>
+  </div>
+</section>
+
+<section class="band plate" id="stories">
+  <div class="in">
+    <h2>Meet the people behind the seeds</h2>
+    <p class="lead">Behind every seed is a story, and behind every seed library is a community of people helping those stories grow.</p>
+    <div class="two story" style="margin-top:28px">
+      <div>
+        <blockquote>“It connects us in a very physical way with how we take care of ourselves, feeding and taking care of the ecosystem… and it's something you can share, not isolated.”<footer>Lindsey Fenner, Hosmer Seed Library</footer></blockquote>
+        <p>For Lindsey, seed saving is more than gardening. It's a way to connect with nature, care for ourselves and share something meaningful with the people around us.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Finding hope in a seed</h3>
+        <p>Lindsey's seed saving began during the COVID-19 pandemic. While working in public health and seeing the pandemic's emotional toll, she turned to her wildflower garden. Harvesting seeds gave her something to look forward to through the winter, a reminder that hard times pass and there is still potential for new life.</p>
+        <h3>From hobby to community</h3>
+        <p>Lindsey grew up gardening, but seed saving was new to her. Having worked at Hosmer before, she came back to help with the library's seed sharing, including a curbside seed library set up on porches.</p>
+        <h3>Giving back</h3>
+        <p>Her favorite thing about the seed library is that it works both ways. Unlike borrowing a book, people can give back something they grew themselves, so one person's garden helps another's grow.</p>
+        <h3>Every seed has a story</h3>
+        <p>Some of her best moments come when people open the drawers and find something exciting or familiar. Seeds can remind us of childhood, family, culture and the people who taught us to grow.</p>
+      </div>
+    </div>
+    <div class="note">More stories coming soon: experiences from neighbors who use the seed library and reflections from our student team.</div>
+  </div>
+</section>
+
+<section class="band" id="resources">
+  <div class="in">
+    <h2>More resources</h2>
+    <p class="lead">Seeds are just the start. These programs help neighbors in the Central and Bryant neighborhoods grow and access food.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Learn</span><h3>Gardening classes</h3><ul><li>Monthly Beginning Gardener classes from Plant-Grow-Share, sponsored by Hosmer Library and the Minneapolis Health Department.</li><li>One-on-one mentoring for first-time growers.</li><li>Growing zines in the seed library. Try making your own to share what you learned.</li></ul></div>
+      <div class="card"><span class="tag">Grow</span><h3>Find garden space</h3><ul><li>Help finding a plot through the City's Garden Lease Program (sign-ups January to April).</li><li>Park Board community gardens and group gardening.</li><li>Connections with neighbors willing to share land.</li></ul></div>
+      <div class="card"><span class="tag">Eat</span><h3>Food access</h3><ul><li>Plant-Grow-Share food distributions every other week, June through October.</li><li>Food shelves and other distributions listed on the <a href="https://thecentralneighborhood.com/plant-grow-share">Plant-Grow-Share page</a>.</li><li><a href="https://hclib.bibliocommons.com/v2/events?types=56f9a278414af7d259046a97">Library home and garden events</a>.</li></ul></div>
+    </div>
+    <div class="box" style="margin-top:28px">
+      <h3>Contact CANDO / Plant-Grow-Share</h3>
+      <p style="margin:0">3400 Park Avenue S, Minneapolis, MN 55407 (inside Park Avenue United Methodist Church) · Phone 651-420-8100 · growfood@thecentralneighborhood.com · <a href="https://thecentralneighborhood.com/plant-grow-share">thecentralneighborhood.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band forest" id="sources">
+  <div class="in">
+    <h2>Sources</h2>
+    <ol class="srcs">
+      <li>UC Marin Master Gardeners. “Why Save Seeds?” UC Agriculture and Natural Resources. <a href="https://ucanr.edu/site/uc-marin-master-gardeners/why-save-seeds">ucanr.edu/site/uc-marin-master-gardeners/why-save-seeds</a></li>
+      <li>Central Area Neighborhood Development Organization. “Plant-Grow-Share.” <a href="https://thecentralneighborhood.com/plant-grow-share">thecentralneighborhood.com/plant-grow-share</a></li>
+      <li>Hennepin County Library. “Seed Libraries.” <a href="https://www.hclib.org/about/locations/seed-libraries">hclib.org/about/locations/seed-libraries</a></li>
+      <li>Fenner, Lindsey. Interview with the project team, Hosmer Library, Minneapolis, 2026.</li>
+    </ol>
+    <p class="foot" style="margin-top:36px">Created by students in partnership with CANDO / Plant-Grow-Share and the Hosmer Seed Library. Take what you need, and share what you can.</p>
+  </div>
+</section>
+
+<script>
+{
+const P=[
+ {n:"Arugula",k:"Leafy green",c:"#4f7d4a",s:"cool",e:false,sow:"Sow outdoors in April, as soon as soil can be worked. Sow again every few weeks.",how:"¼ inch deep, thin to 4 inches apart. Partial shade is fine.",when:"Pick young leaves in 4 to 6 weeks, before summer heat makes it bitter.",save:"Let a few plants flower. Collect the thin pods once they turn tan and dry. Arugula cross-pollinates with other arugula."},
+ {n:"Bok choy",k:"Asian green",c:"#2f6b5c",s:"cool",e:false,sow:"Sow outdoors in early spring, or in August for a fall crop.",how:"¼ to ½ inch deep, thin to 6 to 8 inches. Keep soil moist.",when:"Harvest whole heads in about 45 to 60 days.",save:"Harder: it crosses with turnips and napa cabbage. Grow only one of these if you plan to save seed."},
+ {n:"Collards",k:"Hardy green",c:"#2c5a34",s:"cool",e:false,sow:"Start indoors 4 to 6 weeks before last frost, or sow outdoors in early spring.",how:"½ inch deep, 18 inches apart. Handles light frost well.",when:"Pick outer leaves all season. Flavor sweetens after a fall frost.",save:"Advanced: collards make seed in their second year, which is hard after a Minnesota winter."},
+ {n:"Corn",k:"Grain / vegetable",c:"#a8740f",s:"warm",e:false,sow:"Sow outdoors in late May once soil is warm.",how:"1 to 1½ inches deep, 8 to 12 inches apart. Plant a block of short rows, not one long row, so wind can pollinate it.",when:"Sweet corn is ready when silks turn brown, about 70 to 90 days.",save:"Wind carries corn pollen far, so varieties mix easily. Leave ears on the stalk until fully dry."},
+ {n:"Herbs",k:"Basil · cilantro · oregano · thyme · rosemary",c:"#566b26",s:"both",e:true,sow:"Cilantro: sow outdoors in spring. Basil: start indoors and plant out after frost. Oregano and thyme: press tiny seeds on the soil surface.",how:"Sunny spot or a pot by a window. Rosemary is slow from seed and must come indoors for winter.",when:"Snip leaves often to keep plants bushy.",save:"Easy: let cilantro bolt and dry; the seeds are coriander. Let basil flower and shake out the dry seed heads."},
+ {n:"Peppers",k:"Sweet and hot",c:"#b8321f",s:"warm",e:true,sow:"Start indoors 8 to 10 weeks before last frost. Plant out in late May or early June.",how:"¼ inch deep indoors, 18 inches apart outside. Needs heat and full sun.",when:"Pick green, or wait for red, yellow or orange for more flavor.",save:"Easy: scrape seeds from a fully ripe pepper and dry them. Use gloves for hot peppers."},
+ {n:"Tomatoes",k:"Fruit",c:"#c8412a",s:"warm",e:true,sow:"Start indoors 6 to 8 weeks before last frost. Plant out after mid-May.",how:"Plant deep, up to the first leaves. Stake or cage, 2 to 3 feet apart.",when:"Pick when fully colored and slightly soft.",save:"Easy: scoop seeds into a jar with water, let sit 2 to 4 days, rinse and dry. Tomatoes rarely cross."},
+ {n:"Squash",k:"Summer and winter",c:"#b8670f",s:"warm",e:false,sow:"Sow outdoors after frost, when soil is warm.",how:"1 inch deep, 2 to 3 seeds per hill, hills 3 to 4 feet apart. Needs room to sprawl.",when:"Summer squash: pick small. Winter squash: harvest when the rind is hard.",save:"Squash of the same type cross through bees. Save seeds from fully mature fruit, rinse and dry."},
+ {n:"Wildflowers",k:"Native and pollinator flowers",c:"#6a4a9c",s:"both",e:true,sow:"Scatter seeds in late fall or early spring. Many natives need winter cold to sprout.",how:"Press onto bare soil; don't bury deeply. Sunny spot.",when:"Many bloom in their second year. Pollinators visit all summer.",save:"Easy: leave flower heads to dry on the plant, then shake seeds into a paper bag."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const box=document.getElementById('packets');
+const draw=f=>{box.innerHTML=P.filter(p=>f==='all'||(f==='easy'?p.e:p.s===f||p.s==='both')).map(p=>`
+<article class="pk"><div class="top" style="border-top-color:${p.c}"><span class="season">${p.s==='cool'?'Cool season':p.s==='warm'?'Warm season':'Spring & fall'}</span><h3>${esc(p.n)}</h3><div class="kind">${esc(p.k)}</div></div>
+<dl><dt>When to plant</dt><dd>${esc(p.sow)}</dd><dt>How to plant</dt><dd>${esc(p.how)}</dd><dt>Harvest</dt><dd>${esc(p.when)}</dd></dl>
+<div class="save"><b>Saving seed${p.e?' · beginner friendly':''}:</b> ${esc(p.save)}</div></article>`).join('')};
+const bs=document.querySelectorAll('.tools button');
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
+draw('all');
+}
+</script>
+</body>
+</html>
