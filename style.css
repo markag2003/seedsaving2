@@ -13,11 +13,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .badge{display:inline-block;border:2px solid currentColor;padding:4px 12px;font-weight:800;font-size:13px;margin-bottom:18px}
 /* nav */
 header{position:sticky;top:0;z-index:5;background:var(--red);color:var(--paper)}
-.nav{display:flex;gap:4px 22px;align-items:center;max-width:1200px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
-.brand{font:22px "Alfa Slab One",serif;text-decoration:none;margin-right:auto}
+.nav{display:flex;gap:6px 28px;align-items:center;max-width:1200px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font:22px "Alfa Slab One",serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.links{display:flex;gap:4px 20px;white-space:nowrap}
 .nav a:not(.brand){text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
 .nav a:not(.brand):hover{text-decoration:underline}
-@media(max-width:900px){header{position:static}.brand{width:100%}}
+@media(max-width:1150px){.brand{width:100%}.links{width:100%}}
+@media(max-width:900px){header{position:static}}
+.links a{flex:none}
+@media(max-width:640px){.links{flex-wrap:wrap;gap:0 18px}}
 /* buttons */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:4px;font-weight:800;text-decoration:none;background:var(--ink);color:var(--kraft);border:2px solid var(--ink)}
@@ -26,13 +30,14 @@ header{position:sticky;top:0;z-index:5;background:var(--red);color:var(--paper)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .hero h1 span{color:var(--red)}
-.packs{display:flex;justify-content:center;gap:18px;padding:20px 0 40px}
-.pack{width:clamp(140px,38%,200px);background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
-.pack .art{height:clamp(120px,18vw,160px);display:grid;place-items:center}
-.pack .art svg{width:65%;height:auto}
-.pack .lbl{padding:10px 14px;border-top:3px solid var(--ink)}
-.pack b{display:block;font:20px "Alfa Slab One",serif}.pack small{font-size:12px;font-weight:600}
-.pack:first-child{transform:rotate(-5deg)}.pack:last-child{transform:rotate(4deg) translateY(30px)}
+.cabinet{max-width:460px;width:100%;margin:0 auto;background:#7a4b2c;border:3px solid var(--ink);border-top-width:14px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;box-shadow:8px 8px 0 var(--ink)}
+.drawer{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px 10px;background:#a8714a;border:2px solid var(--ink);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.drawer .label{width:100%;background:var(--paper);border:2px solid var(--gold);outline:1px solid var(--ink);padding:5px 4px;font-weight:600;font-size:13px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer .pull{width:36px;height:11px;background:var(--gold);border:2px solid var(--ink);border-top:0;border-radius:0 0 12px 12px}
+.drawer:hover,.drawer.open{transform:translateY(5px) scale(1.04);box-shadow:0 7px 0 rgba(0,0,0,.4);position:relative;z-index:1}
+.drawer.open .label{background:var(--gold);border-color:var(--paper)}
+@media(max-width:480px){.cabinet{padding:10px;gap:8px}.drawer{padding:10px 4px 8px}.drawer .label{font-size:12px;padding:4px 2px}}
+.cabcap{text-align:center;font-size:14px;font-weight:600;margin:18px 0 0}
 .guide{margin-top:28px;padding:14px 16px;border:2px dashed var(--ink);font-size:15px;max-width:560px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 /* steps */
