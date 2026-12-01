@@ -123,6 +123,7 @@ h1.ph{font-size:clamp(34px,5vw,52px)}
 blockquote{font:600 clamp(21px,2.2vw,26px)/1.45 "Libre Franklin",sans-serif;max-width:34ch;position:relative;padding-top:34px}
 blockquote::before{content:"\201C";position:absolute;top:-18px;left:-4px;font:88px/1 "Alfa Slab One",serif;color:var(--gold)}
 blockquote footer{font-weight:700;color:var(--gold)}
+header{padding:0 max(5vw,16px)}header .nav{padding:10px 0}
 .sitefoot a{text-decoration:none}.sitefoot a:hover{text-decoration:underline}
 
 /* photos */
