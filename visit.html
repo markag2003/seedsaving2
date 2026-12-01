@@ -15,7 +15,7 @@
 
 <header><nav class="nav" aria-label="Site">
   <a class="brand" href="index.html">Hosmer Seed Library</a>
-  <div class="links"><a href="what.html">What is it?</a><a href="why.html">Why it matters</a><a href="visit.html" aria-current="page">Visit Hosmer</a><a href="grow.html">How to grow</a><a href="stories.html">Stories</a><a href="resources.html">Resources</a><a href="sources.html">Sources</a></div>
+  <div class="links"><a href="what.html">What is it?</a><a href="why.html">Why it matters</a><a href="visit.html" aria-current="page">Visit Hosmer</a><a href="grow.html">How to grow</a><a href="stories.html">Stories</a><a href="gallery.html">Gallery</a><a href="resources.html">Resources</a><a href="sources.html">Sources</a></div>
 </nav></header>
 
 <div class="crumb"><div class="in"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>Visit Hosmer</span></div></div>
@@ -24,9 +24,11 @@
   <div class="in" style="color:var(--paper)">
     <h1 class="ph">How to seed save at Hosmer</h1>
     <p class="lead">Hosmer Library runs its Community Seed Library with Plant-Grow-Share, a food justice program of the Central Area Neighborhood Development Organization (CANDO).</p>
+    <div style="margin-top:28px"><figure class="shot"><img src="images/seed-drawers.jpg" alt="The Hosmer seed library: a wooden card catalog with labeled brass drawer pulls" loading="lazy" style="height:480px;object-position:center"><figcaption>The seed library at Hosmer is an old wooden card catalog. Each drawer is labeled with the seeds inside.</figcaption></figure></div>
   </div>
   <div class="in cards" style="color:var(--ink)">
     <div class="card">
+      <figure class="shot"><img src="images/entrance-door.jpg" alt="The front doors of Hosmer Library under a carved stone arch" loading="lazy" style="object-position:center 60%"></figure>
       <span class="tag">Where</span><h3>Find the drawers</h3>
       <p class="addr"><a class="maplink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hosmer+Library%2C+347+E+36th+St%2C+Minneapolis%2C+MN+55408" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#18231b"/><circle cx="12" cy="10" r="2.6" fill="#f2a900"/></svg><span>Hosmer Library<br>347 E. 36th St.<br>Minneapolis, MN 55408</span></a></p>
       <p class="dirs">Get directions: <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Hosmer+Library%2C+347+E+36th+St%2C+Minneapolis%2C+MN+55408" target="_blank" rel="noopener">Google Maps</a> · <a href="https://maps.apple.com/?daddr=347+E+36th+St,+Minneapolis,+MN+55408&amp;q=Hosmer+Library" target="_blank" rel="noopener">Apple Maps</a></p>
@@ -57,6 +59,7 @@
     <div>
       <h2 id="donate-h">Donating saved seeds, step by step</h2>
       <p>Questions? Email the library at SeedLibraries@hclib.org or Plant-Grow-Share at growfood@thecentralneighborhood.com.</p>
+      <div class="pair"><figure class="shot"><a class="zoom" href="images/donation-sign.jpg" data-cap="The donation box and instructions, in English and Spanish."><img src="images/donation-sign.jpg" alt="Bilingual Seed Donations sign above the donation box" loading="lazy" style="object-position:center"></a><figcaption>The donation box and instructions, in English and Spanish.</figcaption></figure><figure class="shot"><a class="zoom" href="images/donation-form.jpg" data-cap="The donation form asks the story of your seeds."><img src="images/donation-form.jpg" alt="A blank Community Seed Library donation form" loading="lazy" style="object-position:center"></a><figcaption>The donation form asks the story of your seeds.</figcaption></figure></div>
     </div>
     <ol class="steps">
       <li><span class="num">1</span><div><h3>Harvest and dry</h3><p>Collect seeds from fully ripe fruit or dry seed heads. Clean off pulp and chaff, then spread them on a paper plate to dry for a week or two.</p></div></li>
@@ -68,7 +71,14 @@
 </section>
 
 <div class="next"><a href="grow.html">Next: How to grow →</a></div>
-<footer class="sitefoot"><div class="in"><nav aria-label="Footer"><a href="index.html">Home</a><a href="what.html">What is it?</a><a href="why.html">Why it matters</a><a href="visit.html">Visit Hosmer</a><a href="grow.html">How to grow</a><a href="stories.html">Stories</a><a href="resources.html">Resources</a><a href="sources.html">Sources</a></nav>
+<footer class="sitefoot"><div class="in"><nav aria-label="Footer"><a href="index.html">Home</a><a href="what.html">What is it?</a><a href="why.html">Why it matters</a><a href="visit.html">Visit Hosmer</a><a href="grow.html">How to grow</a><a href="stories.html">Stories</a><a href="gallery.html">Gallery</a><a href="resources.html">Resources</a><a href="sources.html">Sources</a></nav>
 <p style="margin:0">Created by students in partnership with CANDO / Plant-Grow-Share and the Hosmer Seed Library. <a class="footaddr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hosmer+Library%2C+347+E+36th+St%2C+Minneapolis%2C+MN+55408" target="_blank" rel="noopener">Hosmer Library, 347 E. 36th St., Minneapolis, MN 55408</a>. Take what you need, and share what you can.</p></div></footer>
+<dialog class="lb" id="lb" aria-label="Photo"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<script>
+{const d=document.getElementById('lb'),i=document.getElementById('lbi'),c=document.getElementById('lbc');
+document.addEventListener('click',e=>{const a=e.target.closest('a.zoom');if(!a||!d.showModal)return;e.preventDefault();i.src=a.getAttribute('href');i.alt=a.querySelector('img').alt;c.innerHTML=a.dataset.cap||'';d.showModal()});
+document.getElementById('lbx').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});}
+</script>
 </body>
 </html>
